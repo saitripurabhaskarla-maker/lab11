@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: #e3f2fd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card{
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0px 0px 12px gray;
+        }
+
+        input{
+            width: 90%;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        p{
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>Password Strength Checker</h2>
+
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <p id="result"></p>
+
+</div>
+
+<script>
+
+let password = document.getElementById("password");
+let result = document.getElementById("result");
+
+password.addEventListener("keyup", function(){
+
+    if(password.value.length < 6){
+        result.innerHTML = "Weak Password";
+        result.style.color = "red";
+    }
+    else{
+        result.innerHTML = "Strong Password";
+        result.style.color = "green";
+    }
+
+});
+
+</script>
+
+</body>
+</html>

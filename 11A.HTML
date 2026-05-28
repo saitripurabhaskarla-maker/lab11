@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Username Validation</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container{
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+            text-align: center;
+        }
+
+        h2{
+            color: #333;
+        }
+
+        input{
+            width: 90%;
+            padding: 10px;
+            margin-top: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        p{
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Username Validation</h2>
+
+    <input type="text" id="username" placeholder="Enter Username">
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+
+    let username = document.getElementById("username");
+    let message = document.getElementById("message");
+
+    username.addEventListener("keyup", function(){
+
+        if(username.value.length < 5){
+            message.innerHTML = "Username must be at least 5 characters";
+            message.style.color = "red";
+        }
+        else{
+            message.innerHTML = "Valid Username";
+            message.style.color = "green";
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

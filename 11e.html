@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: linear-gradient(to right,#667eea,#764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-box{
+            background: white;
+            padding: 35px;
+            width: 400px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 15px black;
+        }
+
+        h2{
+            text-align: center;
+            color: #333;
+        }
+
+        input{
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            border: none;
+            background: #6a11cb;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background: #2575fc;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="form-box">
+
+    <h2>Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <input type="text" id="name" placeholder="Enter Name">
+
+        <input type="text" id="email" placeholder="Enter Email">
+
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <button type="submit">Register</button>
+
+    </form>
+
+</div>
+
+<script>
+
+function validateForm(){
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if(name == ""){
+        alert("Name cannot be empty");
+        return false;
+    }
+
+    if(!pattern.test(email)){
+        alert("Invalid Email");
+        return false;
+    }
+
+    if(password.length < 6){
+        alert("Password must contain minimum 6 characters");
+        return false;
+    }
+
+    alert("Registration Successful");
+    return true;
+
+}
+
+</script>
+
+</body>
+</html>
